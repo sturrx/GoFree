@@ -1,0 +1,56 @@
+{
+  "routes": [
+    {
+      "id": "safe_route_1",
+      "name": "平坦・階段回避ルート",
+      "avoidStairs": true,
+      "gentleSlope": true,
+      "points": [
+        {
+          "lat": 24.2267,
+          "lng": 120.5771
+        },
+        {
+          "lat": 24.2275,
+          "lng": 120.5780
+        }
+      ]
+    }
+  ],
+  "pois": [
+    {
+      "id": "poi_wc",
+      "title": "無障礙廁所",
+      "note": "入口にスロープあり。自動ドア。",
+      "imageName": "sample_wc",
+      "lat": 24.2272,
+      "lng": 120.5776
+    }
+  ],
+  "cards": [
+    {
+      "id": "c1",
+      "category": "飲食喝水",
+      "label": "想喝水",
+      "spokenText": "我想喝水"
+    },
+    {
+      "id": "c2",
+      "category": "上廁所",
+      "label": "要去廁所",
+      "spokenText": "我要去廁所"
+    },
+    {
+      "id": "c3",
+      "category": "身體不舒服",
+      "label": "不舒服",
+      "spokenText": "我身體不舒服，需要休息"
+    },
+    {
+      "id": "c4",
+      "category": "表達情緒",
+      "label": "有點焦慮",
+      "spokenText": "我現在有點焦慮"
+    }
+  ]
+}
