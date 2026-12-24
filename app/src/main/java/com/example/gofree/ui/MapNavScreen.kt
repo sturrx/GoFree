@@ -1,21 +1,23 @@
 package com.example.gofree.ui
 
-import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.google.android.gms.maps.model.CameraPosition
-import com.google.android.gms.maps.model.LatLng
-import com.google.maps.android.compose.*
+import androidx.compose.ui.viewinterop.AndroidView
+import org.osmdroid.config.Configuration
+import org.osmdroid.tileprovider.tilesource.TileSourceFactory
+import org.osmdroid.util.GeoPoint
+import org.osmdroid.views.MapView
+import org.osmdroid.views.overlay.Marker
+import org.osmdroid.views.overlay.Polyline
 import com.example.gofree.model.PoiItem
 import com.example.gofree.model.RouteData
 
-@SuppressLint("UnrememberedMutableState")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MapNavScreen(
@@ -24,18 +26,15 @@ fun MapNavScreen(
     onSpeak: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     var avoidStairs by remember { mutableStateOf(true) }
     var gentleSlope by remember { mutableStateOf(true) }
     var selectedPoi by remember { mutableStateOf<PoiItem?>(null) }
 
     val defaultTarget = remember(routes, pois) {
-        routes.firstOrNull()?.points?.firstOrNull()?.let { LatLng(it.lat, it.lng) }
-            ?: pois.firstOrNull()?.let { LatLng(it.lat, it.lng) }
-            ?: LatLng(24.2267, 120.5771)
-    }
-
-    val cameraPositionState = rememberCameraPositionState {
-        position = CameraPosition.fromLatLngZoom(defaultTarget, 17f)
+        routes.firstOrNull()?.points?.firstOrNull()?.let { GeoPoint(it.lat, it.lng) }
+            ?: pois.firstOrNull()?.let { GeoPoint(it.lat, it.lng) }
+            ?: GeoPoint(24.2267, 120.5771)
     }
 
     val filteredRoutes = remember(routes, avoidStairs, gentleSlope) {
@@ -45,9 +44,13 @@ fun MapNavScreen(
         matched.ifEmpty { routes }
     }
 
+    LaunchedEffect(Unit) {
+        Configuration.getInstance().userAgentValue = context.packageName
+    }
+
     Column(modifier = modifier.fillMaxSize().padding(16.dp)) {
         Text(
-            text = "無障礙路線導航（GoFree）",
+            text = "無障礙路線導航（GoFree / OSM）",
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold
         )
@@ -73,40 +76,53 @@ fun MapNavScreen(
                 .fillMaxWidth()
                 .weight(1f)
         ) {
-            GoogleMap(
+            AndroidView(
                 modifier = Modifier.fillMaxSize(),
-                cameraPositionState = cameraPositionState,
-                uiSettings = MapUiSettings(zoomControlsEnabled = true)
-            ) {
-                filteredRoutes.forEachIndexed { index, route ->
-                    val latLngs = route.points.map { LatLng(it.lat, it.lng) }
-                    if (latLngs.size >= 2) {
-                        Polyline(
-                            points = latLngs,
-                            color = if (index == 0) Color(0xFF1565C0) else Color(0xFF2E7D32),
-                            width = 14f
-                        )
+                factory = { ctx ->
+                    MapView(ctx).apply {
+                        setTileSource(TileSourceFactory.MAPNIK)
+                        setMultiTouchControls(true)
+                        controller.setZoom(17.0)
+                        controller.setCenter(defaultTarget)
                     }
-                }
+                },
+                update = { mapView ->
+                    mapView.overlays.clear()
 
-                pois.forEach { poi ->
-                    val pos = LatLng(poi.lat, poi.lng)
-                    Marker(
-                        state = MarkerState(position = pos),
-                        title = poi.title,
-                        snippet = poi.note,
-                        onClick = {
-                            selectedPoi = poi
-                            false
+                    filteredRoutes.forEachIndexed { index, route ->
+                        val pts = route.points.map { GeoPoint(it.lat, it.lng) }
+                        if (pts.size >= 2) {
+                            val polyline = Polyline().apply {
+                                setPoints(pts)
+                                outlinePaint.color = if (index == 0) 0xFF1565C0.toInt() else 0xFF2E7D32.toInt()
+                                outlinePaint.strokeWidth = 12f
+                            }
+                            mapView.overlays.add(polyline)
                         }
-                    )
+                    }
+
+                    pois.forEach { poi ->
+                        val marker = Marker(mapView).apply {
+                            position = GeoPoint(poi.lat, poi.lng)
+                            title = poi.title
+                            snippet = poi.note
+                            setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
+                            setOnMarkerClickListener { _, _ ->
+                                selectedPoi = poi
+                                showInfoWindow()
+                                true
+                            }
+                        }
+                        mapView.overlays.add(marker)
+                    }
+
+                    mapView.invalidate()
                 }
-            }
+            )
         }
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        // 選択中POI（なければ先頭POI）の簡易案内バー
         val activePoi = selectedPoi ?: pois.firstOrNull()
         activePoi?.let { poi ->
             Card(
