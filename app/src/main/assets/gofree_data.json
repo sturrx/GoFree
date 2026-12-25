@@ -1,30 +1,1645 @@
 {
-  "routes": [
-    {
-      "id": "safe_route_1",
-      "name": "平坦・階段回避ルート",
-      "avoidStairs": true,
-      "gentleSlope": true,
-      "points": [
-        {
-          "lat": 24.2267,
-          "lng": 120.5771
-        },
-        {
-          "lat": 24.2275,
-          "lng": 120.5780
-        }
-      ]
-    }
-  ],
+  "routes": [],
   "pois": [
     {
-      "id": "poi_wc",
-      "title": "無障礙廁所",
-      "note": "入口にスロープあり。自動ドア。",
+      "id": "poi_osm_1",
+      "title": "豐樂雕塑公園",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1308018,
+      "lng": 120.6426582
+    },
+    {
+      "id": "poi_osm_2",
+      "title": "南苑公園",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1327233,
+      "lng": 120.6473874
+    },
+    {
+      "id": "poi_osm_3",
+      "title": "美術園道 B段",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1386187,
+      "lng": 120.6628674
+    },
+    {
+      "id": "poi_osm_4",
+      "title": "美術園道 F段",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1330819,
+      "lng": 120.6628698
+    },
+    {
+      "id": "poi_osm_5",
+      "title": "美術園道 C段",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1372819,
+      "lng": 120.6628635
+    },
+    {
+      "id": "poi_osm_6",
+      "title": "美術園道 E段",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1345314,
+      "lng": 120.6628688
+    },
+    {
+      "id": "poi_osm_7",
+      "title": "美術園道 D段",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.135835,
+      "lng": 120.6628655
+    },
+    {
+      "id": "poi_osm_8",
+      "title": "美術園道(紫斑蝶園區)",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1362233,
+      "lng": 120.6634782
+    },
+    {
+      "id": "poi_osm_9",
+      "title": "半平厝公園",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1326221,
+      "lng": 120.6595913
+    },
+    {
+      "id": "poi_osm_10",
+      "title": "民興公園",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1285053,
+      "lng": 120.6642743
+    },
+    {
+      "id": "poi_osm_11",
+      "title": "豐富公園",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.129945,
+      "lng": 120.6538909
+    },
+    {
+      "id": "poi_osm_12",
+      "title": "綠十八公園",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1414124,
+      "lng": 120.6566184
+    },
+    {
+      "id": "poi_osm_13",
+      "title": "向心兒童公園",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1357574,
+      "lng": 120.6446661
+    },
+    {
+      "id": "poi_osm_14",
+      "title": "大興公園",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1352615,
+      "lng": 120.6540855
+    },
+    {
+      "id": "poi_osm_15",
+      "title": "正心兒童公園",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1358791,
+      "lng": 120.6506739
+    },
+    {
+      "id": "poi_osm_16",
+      "title": "土庫公園",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1362568,
+      "lng": 120.6577111
+    },
+    {
+      "id": "poi_osm_17",
+      "title": "大進公園",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1386756,
+      "lng": 120.6526745
+    },
+    {
+      "id": "poi_osm_18",
+      "title": "光明公園",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1388866,
+      "lng": 120.6556085
+    },
+    {
+      "id": "poi_osm_19",
+      "title": "文林公園",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1273283,
+      "lng": 120.6643058
+    },
+    {
+      "id": "poi_osm_20",
+      "title": "美村公園",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1387027,
+      "lng": 120.6619427
+    },
+    {
+      "id": "poi_osm_21",
+      "title": "慶順公園",
+      "note": "公園（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.124009,
+      "lng": 120.6517478
+    },
+    {
+      "id": "poi_osm_22",
+      "title": "全家便利商店",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1221801,
+      "lng": 120.6516166
+    },
+    {
+      "id": "poi_osm_23",
+      "title": "7-Eleven",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1293588,
+      "lng": 120.6554549
+    },
+    {
+      "id": "poi_osm_24",
+      "title": "建國南文心南路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1214482,
+      "lng": 120.6526174
+    },
+    {
+      "id": "poi_osm_25",
+      "title": "美術館(美村路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1394751,
+      "lng": 120.6616156
+    },
+    {
+      "id": "poi_osm_26",
+      "title": "半平厝",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1292167,
+      "lng": 120.6619694
+    },
+    {
+      "id": "poi_osm_27",
+      "title": "半平厝",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1292236,
+      "lng": 120.6621203
+    },
+    {
+      "id": "poi_osm_28",
+      "title": "好市多",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1319495,
+      "lng": 120.6485138
+    },
+    {
+      "id": "poi_osm_29",
+      "title": "好市多",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1321002,
+      "lng": 120.6486181
+    },
+    {
+      "id": "poi_osm_30",
+      "title": "捷運豐樂公園站(文心南五路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1319967,
+      "lng": 120.6458682
+    },
+    {
+      "id": "poi_osm_31",
+      "title": "捷運豐樂公園站(文心南五路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1320963,
+      "lng": 120.6457491
+    },
+    {
+      "id": "poi_osm_32",
+      "title": "豐樂雕塑公園",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1309615,
+      "lng": 120.6438688
+    },
+    {
+      "id": "poi_osm_33",
+      "title": "豐樂雕塑公園",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1309746,
+      "lng": 120.6439873
+    },
+    {
+      "id": "poi_osm_34",
+      "title": "文心南五路260巷口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1320917,
+      "lng": 120.6509528
+    },
+    {
+      "id": "poi_osm_35",
+      "title": "文心南五路260巷口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1319129,
+      "lng": 120.6512945
+    },
+    {
+      "id": "poi_osm_36",
+      "title": "愛心家園",
+      "note": "公車站牌（無障礙狀態：yes）",
+      "imageName": "",
+      "lat": 24.1323438,
+      "lng": 120.6532032
+    },
+    {
+      "id": "poi_osm_37",
+      "title": "愛心家園",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1323505,
+      "lng": 120.6529941
+    },
+    {
+      "id": "poi_osm_38",
+      "title": "永春東東興路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1348202,
+      "lng": 120.6532944
+    },
+    {
+      "id": "poi_osm_39",
+      "title": "永春東東興路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.135041,
+      "lng": 120.6539721
+    },
+    {
+      "id": "poi_osm_40",
+      "title": "捷運南屯站(五權西路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1399359,
+      "lng": 120.6474305
+    },
+    {
+      "id": "poi_osm_41",
+      "title": "捷運南屯站(五權西路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1400951,
+      "lng": 120.6477046
+    },
+    {
+      "id": "poi_osm_42",
+      "title": "五權西大墩路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1401628,
+      "lng": 120.6507592
+    },
+    {
+      "id": "poi_osm_43",
+      "title": "五權西大墩路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1399679,
+      "lng": 120.650936
+    },
+    {
+      "id": "poi_osm_44",
+      "title": "五權西東興路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1401907,
+      "lng": 120.6534807
+    },
+    {
+      "id": "poi_osm_45",
+      "title": "五權西東興路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1399791,
+      "lng": 120.6536446
+    },
+    {
+      "id": "poi_osm_46",
+      "title": "五權西忠明南路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1399175,
+      "lng": 120.6583967
+    },
+    {
+      "id": "poi_osm_47",
+      "title": "五權西忠明南路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1401929,
+      "lng": 120.6583072
+    },
+    {
+      "id": "poi_osm_48",
+      "title": "崇倫國中(忠明南路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.132063,
+      "lng": 120.6571133
+    },
+    {
+      "id": "poi_osm_49",
+      "title": "崇倫國中(忠明南路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.131483,
+      "lng": 120.6574435
+    },
+    {
+      "id": "poi_osm_50",
+      "title": "美術園道(五權五街)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1364521,
+      "lng": 120.6635539
+    },
+    {
+      "id": "poi_osm_51",
+      "title": "美術園道(五權五街)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1366526,
+      "lng": 120.6628066
+    },
+    {
+      "id": "poi_osm_52",
+      "title": "美村五權五街口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1368027,
+      "lng": 120.6617728
+    },
+    {
+      "id": "poi_osm_53",
+      "title": "美村五權五街口",
+      "note": "公車站牌（無障礙狀態：yes）",
+      "imageName": "",
+      "lat": 24.1368022,
+      "lng": 120.6616116
+    },
+    {
+      "id": "poi_osm_54",
+      "title": "大勇國小",
+      "note": "公車站牌（無障礙狀態：limited）",
+      "imageName": "",
+      "lat": 24.1347667,
+      "lng": 120.6574754
+    },
+    {
+      "id": "poi_osm_55",
+      "title": "大勇國小",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.134847,
+      "lng": 120.657127
+    },
+    {
+      "id": "poi_osm_56",
+      "title": "和平里(忠明南路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1232211,
+      "lng": 120.660526
+    },
+    {
+      "id": "poi_osm_57",
+      "title": "和平里(忠明南路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1235323,
+      "lng": 120.6606802
+    },
+    {
+      "id": "poi_osm_58",
+      "title": "土庫停車場(國美館)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1409743,
+      "lng": 120.6571882
+    },
+    {
+      "id": "poi_osm_59",
+      "title": "土庫停車場(國美館)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1410434,
+      "lng": 120.657437
+    },
+    {
+      "id": "poi_osm_60",
+      "title": "忠明南三民西路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1281902,
+      "lng": 120.6580951
+    },
+    {
+      "id": "poi_osm_61",
+      "title": "忠明南三民西路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1285313,
+      "lng": 120.6582055
+    },
+    {
+      "id": "poi_osm_62",
+      "title": "忠明南五權西路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1376843,
+      "lng": 120.6571923
+    },
+    {
+      "id": "poi_osm_63",
+      "title": "忠明南五權西路口",
+      "note": "公車站牌（無障礙狀態：yes）",
+      "imageName": "",
+      "lat": 24.1385599,
+      "lng": 120.6574466
+    },
+    {
+      "id": "poi_osm_64",
+      "title": "東興大墩五街口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1420235,
+      "lng": 120.6528615
+    },
+    {
+      "id": "poi_osm_65",
+      "title": "東興大墩二街口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1387213,
+      "lng": 120.6530734
+    },
+    {
+      "id": "poi_osm_66",
+      "title": "東興大墩二街口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1387012,
+      "lng": 120.6529615
+    },
+    {
+      "id": "poi_osm_67",
+      "title": "東興南屯路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1361485,
+      "lng": 120.6530784
+    },
+    {
+      "id": "poi_osm_68",
+      "title": "東興南屯路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1361846,
+      "lng": 120.6529399
+    },
+    {
+      "id": "poi_osm_69",
+      "title": "豐樂公園",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1301721,
+      "lng": 120.6466067
+    },
+    {
+      "id": "poi_osm_70",
+      "title": "豐樂公園",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1301456,
+      "lng": 120.6462072
+    },
+    {
+      "id": "poi_osm_71",
+      "title": "文心南三民西路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1268103,
+      "lng": 120.6461066
+    },
+    {
+      "id": "poi_osm_72",
+      "title": "文心南三民西路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1269124,
+      "lng": 120.6465219
+    },
+    {
+      "id": "poi_osm_73",
+      "title": "中山醫學大學",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1218012,
+      "lng": 120.6489118
+    },
+    {
+      "id": "poi_osm_74",
+      "title": "中山醫學大學",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1224696,
+      "lng": 120.6489339
+    },
+    {
+      "id": "poi_osm_75",
+      "title": "7-Eleven",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1361275,
+      "lng": 120.6441014
+    },
+    {
+      "id": "poi_osm_76",
+      "title": "7-Eleven",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1332638,
+      "lng": 120.6438142
+    },
+    {
+      "id": "poi_osm_77",
+      "title": "萊爾富",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1318694,
+      "lng": 120.6442432
+    },
+    {
+      "id": "poi_osm_78",
+      "title": "捷運豐樂公園站(文心南路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1338346,
+      "lng": 120.6466687
+    },
+    {
+      "id": "poi_osm_79",
+      "title": "文心南永春東路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1342854,
+      "lng": 120.6463114
+    },
+    {
+      "id": "poi_osm_80",
+      "title": "C Garden & uniti",
+      "note": "無障礙狀態：no",
+      "imageName": "",
+      "lat": 24.1352772,
+      "lng": 120.6635128
+    },
+    {
+      "id": "poi_osm_81",
+      "title": "7-Eleven",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1403069,
+      "lng": 120.6528483
+    },
+    {
+      "id": "poi_osm_82",
+      "title": "7-Eleven",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1387816,
+      "lng": 120.653152
+    },
+    {
+      "id": "poi_osm_83",
+      "title": "全家便利商店",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1367536,
+      "lng": 120.6531246
+    },
+    {
+      "id": "poi_osm_84",
+      "title": "7-Eleven",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1345007,
+      "lng": 120.646714
+    },
+    {
+      "id": "poi_osm_85",
+      "title": "第四分局",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1347035,
+      "lng": 120.6434695
+    },
+    {
+      "id": "poi_osm_86",
+      "title": "OK Mart",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1320021,
+      "lng": 120.6654668
+    },
+    {
+      "id": "poi_osm_87",
+      "title": "7-Eleven",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1394192,
+      "lng": 120.6614537
+    },
+    {
+      "id": "poi_osm_88",
+      "title": "全家便利商店",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1321948,
+      "lng": 120.650133
+    },
+    {
+      "id": "poi_osm_89",
+      "title": "豐樂公園廁所",
+      "note": "廁所設施（無障礙狀態：yes）",
       "imageName": "sample_wc",
-      "lat": 24.2272,
-      "lng": 120.5776
+      "lat": 24.1312584,
+      "lng": 120.6432152
+    },
+    {
+      "id": "poi_osm_90",
+      "title": "藝術社區萊爾富廁所",
+      "note": "廁所設施（無障礙狀態：unknown）",
+      "imageName": "sample_wc",
+      "lat": 24.1318702,
+      "lng": 120.6442128
+    },
+    {
+      "id": "poi_osm_91",
+      "title": "7-Eleven",
+      "note": "無障礙狀態：yes",
+      "imageName": "",
+      "lat": 24.135292,
+      "lng": 120.6570757
+    },
+    {
+      "id": "poi_osm_92",
+      "title": "7-Eleven",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.123741,
+      "lng": 120.6587448
+    },
+    {
+      "id": "poi_osm_93",
+      "title": "全家便利商店",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1244008,
+      "lng": 120.6586562
+    },
+    {
+      "id": "poi_osm_94",
+      "title": "7-Eleven",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1235403,
+      "lng": 120.6607572
+    },
+    {
+      "id": "poi_osm_95",
+      "title": "全家便利商店",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1243883,
+      "lng": 120.6624263
+    },
+    {
+      "id": "poi_osm_96",
+      "title": "土庫",
+      "note": "公車站牌（無障礙狀態：yes）",
+      "imageName": "",
+      "lat": 24.1346139,
+      "lng": 120.6557881
+    },
+    {
+      "id": "poi_osm_97",
+      "title": "土庫",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1347193,
+      "lng": 120.6559345
+    },
+    {
+      "id": "poi_osm_98",
+      "title": "全家便利商店",
+      "note": "無障礙狀態：limited",
+      "imageName": "",
+      "lat": 24.1341999,
+      "lng": 120.6563749
+    },
+    {
+      "id": "poi_osm_99",
+      "title": "崇倫國中(南屯路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.133682,
+      "lng": 120.6577394
+    },
+    {
+      "id": "poi_osm_100",
+      "title": "崇倫國中(南屯路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1338357,
+      "lng": 120.6578985
+    },
+    {
+      "id": "poi_osm_101",
+      "title": "南屯美村路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1321227,
+      "lng": 120.6620495
+    },
+    {
+      "id": "poi_osm_102",
+      "title": "南屯美村路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1322605,
+      "lng": 120.662108
+    },
+    {
+      "id": "poi_osm_103",
+      "title": "靜和醫院",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1332009,
+      "lng": 120.6596787
+    },
+    {
+      "id": "poi_osm_104",
+      "title": "靜和醫院",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1333056,
+      "lng": 120.6598109
+    },
+    {
+      "id": "poi_osm_105",
+      "title": "永安市場",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1320843,
+      "lng": 120.6648349
+    },
+    {
+      "id": "poi_osm_106",
+      "title": "永安市場",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1322761,
+      "lng": 120.6648838
+    },
+    {
+      "id": "poi_osm_107",
+      "title": "三民西民興街口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1299786,
+      "lng": 120.6635333
+    },
+    {
+      "id": "poi_osm_108",
+      "title": "全家便利商店",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1309091,
+      "lng": 120.6617513
+    },
+    {
+      "id": "poi_osm_109",
+      "title": "南屯文心路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1372867,
+      "lng": 120.6468476
+    },
+    {
+      "id": "poi_osm_110",
+      "title": "南屯文心路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1373968,
+      "lng": 120.6468725
+    },
+    {
+      "id": "poi_osm_111",
+      "title": "茶湯會",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1369087,
+      "lng": 120.6496959
+    },
+    {
+      "id": "poi_osm_112",
+      "title": "田心仔(清真寺)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1369547,
+      "lng": 120.6483669
+    },
+    {
+      "id": "poi_osm_113",
+      "title": "田心仔(清真寺)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1371083,
+      "lng": 120.648275
+    },
+    {
+      "id": "poi_osm_114",
+      "title": "下田心仔",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1362686,
+      "lng": 120.6508675
+    },
+    {
+      "id": "poi_osm_115",
+      "title": "全家便利商店",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1361168,
+      "lng": 120.6514978
+    },
+    {
+      "id": "poi_osm_116",
+      "title": "下田心仔",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1362857,
+      "lng": 120.651693
+    },
+    {
+      "id": "poi_osm_117",
+      "title": "路易莎咖啡",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1352562,
+      "lng": 120.661847
+    },
+    {
+      "id": "poi_osm_118",
+      "title": "美村五權八街口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1339895,
+      "lng": 120.6618068
+    },
+    {
+      "id": "poi_osm_119",
+      "title": "美村五權八街口",
+      "note": "公車站牌（無障礙狀態：yes）",
+      "imageName": "",
+      "lat": 24.1345374,
+      "lng": 120.6616155
+    },
+    {
+      "id": "poi_osm_120",
+      "title": "茶湯會",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1364243,
+      "lng": 120.6436907
+    },
+    {
+      "id": "poi_osm_121",
+      "title": "7-Eleven",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1288454,
+      "lng": 120.6621719
+    },
+    {
+      "id": "poi_osm_122",
+      "title": "星巴克",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1398765,
+      "lng": 120.6552568
+    },
+    {
+      "id": "poi_osm_123",
+      "title": "蒔初",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1378767,
+      "lng": 120.6589437
+    },
+    {
+      "id": "poi_osm_124",
+      "title": "路易莎咖啡",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1399385,
+      "lng": 120.6587326
+    },
+    {
+      "id": "poi_osm_125",
+      "title": "Kung Fu Tea",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.139107,
+      "lng": 120.6531416
+    },
+    {
+      "id": "poi_osm_126",
+      "title": "7-Eleven",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.13511,
+      "lng": 120.6531856
+    },
+    {
+      "id": "poi_osm_127",
+      "title": "7-Eleven",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1398877,
+      "lng": 120.6555108
+    },
+    {
+      "id": "poi_osm_128",
+      "title": "民興公園(執行分署)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.128295,
+      "lng": 120.6644571
+    },
+    {
+      "id": "poi_osm_129",
+      "title": "民興公園(執行分署)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.127568,
+      "lng": 120.6631789
+    },
+    {
+      "id": "poi_osm_130",
+      "title": "萊爾富",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1334237,
+      "lng": 120.6497633
+    },
+    {
+      "id": "poi_osm_131",
+      "title": "捷運南屯站(文心路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1396272,
+      "lng": 120.6465201
+    },
+    {
+      "id": "poi_osm_132",
+      "title": "捷運豐樂公園站(文心南路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1317115,
+      "lng": 120.6462952
+    },
+    {
+      "id": "poi_osm_133",
+      "title": "文心五權西路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1390748,
+      "lng": 120.6468706
+    },
+    {
+      "id": "poi_osm_134",
+      "title": "文心南文心南二路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1366644,
+      "lng": 120.6463266
+    },
+    {
+      "id": "poi_osm_135",
+      "title": "文心南文心南二路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1364706,
+      "lng": 120.6467088
+    },
+    {
+      "id": "poi_osm_136",
+      "title": "第四分局",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1349077,
+      "lng": 120.6434917
+    },
+    {
+      "id": "poi_osm_137",
+      "title": "大墩五權西路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1392736,
+      "lng": 120.6498864
+    },
+    {
+      "id": "poi_osm_138",
+      "title": "清真寺(大墩南路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1363674,
+      "lng": 120.6499248
+    },
+    {
+      "id": "poi_osm_139",
+      "title": "永春國小",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1346556,
+      "lng": 120.6475669
+    },
+    {
+      "id": "poi_osm_140",
+      "title": "清真寺(大墩南路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1360606,
+      "lng": 120.650061
+    },
+    {
+      "id": "poi_osm_141",
+      "title": "大墩五權西路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1390624,
+      "lng": 120.6500492
+    },
+    {
+      "id": "poi_osm_142",
+      "title": "三民西民興街口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1304326,
+      "lng": 120.6642904
+    },
+    {
+      "id": "poi_osm_143",
+      "title": "三民西柳川東路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1302014,
+      "lng": 120.6602963
+    },
+    {
+      "id": "poi_osm_144",
+      "title": "三民西柳川東路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1300038,
+      "lng": 120.6599408
+    },
+    {
+      "id": "poi_osm_145",
+      "title": "豐富公園",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.129739,
+      "lng": 120.6557957
+    },
+    {
+      "id": "poi_osm_146",
+      "title": "豐富公園",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.129624,
+      "lng": 120.6556567
+    },
+    {
+      "id": "poi_osm_147",
+      "title": "愛心家園醫務室",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1314148,
+      "lng": 120.6532605
+    },
+    {
+      "id": "poi_osm_148",
+      "title": "胖達咖啡茶",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1223592,
+      "lng": 120.650704
+    },
+    {
+      "id": "poi_osm_149",
+      "title": "蝦皮店到店",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1362533,
+      "lng": 120.6438466
+    },
+    {
+      "id": "poi_osm_150",
+      "title": "蝦皮店到店",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1366621,
+      "lng": 120.6614164
+    },
+    {
+      "id": "poi_osm_151",
+      "title": "五權車站",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1287163,
+      "lng": 120.665297
+    },
+    {
+      "id": "poi_osm_152",
+      "title": "崇倫",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1245205,
+      "lng": 120.656663
+    },
+    {
+      "id": "poi_osm_153",
+      "title": "崇倫",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1246516,
+      "lng": 120.6565801
+    },
+    {
+      "id": "poi_osm_154",
+      "title": "中山醫學大學(建國北路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1216325,
+      "lng": 120.6518613
+    },
+    {
+      "id": "poi_osm_155",
+      "title": "中山醫學大學(建國北路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1217358,
+      "lng": 120.6517563
+    },
+    {
+      "id": "poi_osm_156",
+      "title": "永春東大墩南路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1350331,
+      "lng": 120.6506437
+    },
+    {
+      "id": "poi_osm_157",
+      "title": "永春東大墩南路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1346801,
+      "lng": 120.6507169
+    },
+    {
+      "id": "poi_osm_158",
+      "title": "永春國小",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1348423,
+      "lng": 120.647573
+    },
+    {
+      "id": "poi_osm_159",
+      "title": "蝦皮店到店",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1363349,
+      "lng": 120.6466992
+    },
+    {
+      "id": "poi_osm_160",
+      "title": "蝦皮店到店",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1380486,
+      "lng": 120.6498462
+    },
+    {
+      "id": "poi_osm_161",
+      "title": "7-Eleven",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.120661,
+      "lng": 120.6538642
+    },
+    {
+      "id": "poi_osm_162",
+      "title": "全家便利商店",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1364277,
+      "lng": 120.6594178
+    },
+    {
+      "id": "poi_osm_163",
+      "title": "全家便利商店",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.137214,
+      "lng": 120.6615467
+    },
+    {
+      "id": "poi_osm_164",
+      "title": "路易莎",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.120676,
+      "lng": 120.6536158
+    },
+    {
+      "id": "poi_osm_165",
+      "title": "迷客夏",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.136199,
+      "lng": 120.6615566
+    },
+    {
+      "id": "poi_osm_166",
+      "title": "南屯美村路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1324223,
+      "lng": 120.6613535
+    },
+    {
+      "id": "poi_osm_167",
+      "title": "南屯美村路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1322817,
+      "lng": 120.6612619
+    },
+    {
+      "id": "poi_osm_168",
+      "title": "美村建國南路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1262411,
+      "lng": 120.6628555
+    },
+    {
+      "id": "poi_osm_169",
+      "title": "美村建國南路口",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1267987,
+      "lng": 120.6628684
+    },
+    {
+      "id": "poi_osm_170",
+      "title": "豐樂停車場(文心南七路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1296206,
+      "lng": 120.6442171
+    },
+    {
+      "id": "poi_osm_171",
+      "title": "豐樂停車場(文心南七路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1294253,
+      "lng": 120.6442171
+    },
+    {
+      "id": "poi_osm_172",
+      "title": "消防局(向心南路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1280881,
+      "lng": 120.6439795
+    },
+    {
+      "id": "poi_osm_173",
+      "title": "消防局(向心南路)",
+      "note": "公車站牌（無障礙狀態：unknown）",
+      "imageName": "",
+      "lat": 24.1281226,
+      "lng": 120.6436946
+    },
+    {
+      "id": "poi_osm_174",
+      "title": "50嵐",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1357607,
+      "lng": 120.6615626
+    },
+    {
+      "id": "poi_osm_175",
+      "title": "小茶齋",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1358017,
+      "lng": 120.6615597
+    },
+    {
+      "id": "poi_osm_176",
+      "title": "麻古茶坊",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1361428,
+      "lng": 120.6618266
+    },
+    {
+      "id": "poi_osm_177",
+      "title": "喫茶小舖",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1289369,
+      "lng": 120.6619634
+    },
+    {
+      "id": "poi_osm_178",
+      "title": "茶湯會",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.136368,
+      "lng": 120.6615569
+    },
+    {
+      "id": "poi_osm_179",
+      "title": "清心福全",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.135612,
+      "lng": 120.6615705
+    },
+    {
+      "id": "poi_osm_180",
+      "title": "O~i! Cafe",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1359926,
+      "lng": 120.6601104
+    },
+    {
+      "id": "poi_osm_181",
+      "title": "Folk Gathering",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1362002,
+      "lng": 120.6584461
+    },
+    {
+      "id": "poi_osm_182",
+      "title": "薔薇蘿拉咖啡館",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1325495,
+      "lng": 120.6612258
+    },
+    {
+      "id": "poi_osm_183",
+      "title": "52咖啡",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1332704,
+      "lng": 120.6625526
+    },
+    {
+      "id": "poi_osm_184",
+      "title": "活力文化咖啡館 Caffe forte",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1348334,
+      "lng": 120.6618429
+    },
+    {
+      "id": "poi_osm_185",
+      "title": "喜樂咖啡",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1353083,
+      "lng": 120.6618402
+    },
+    {
+      "id": "poi_osm_186",
+      "title": "金有鮮果冰沙",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.135348,
+      "lng": 120.6625372
+    },
+    {
+      "id": "poi_osm_187",
+      "title": "咖啡打擾了茶",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1357709,
+      "lng": 120.662275
+    },
+    {
+      "id": "poi_osm_188",
+      "title": "東風雅舍",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1349547,
+      "lng": 120.6632327
+    },
+    {
+      "id": "poi_osm_189",
+      "title": "CuppaViVi Cafe",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1350184,
+      "lng": 120.6634929
+    },
+    {
+      "id": "poi_osm_190",
+      "title": "媺子咖啡",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.134361,
+      "lng": 120.6606009
+    },
+    {
+      "id": "poi_osm_191",
+      "title": "寵翼家",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1350702,
+      "lng": 120.6605031
+    },
+    {
+      "id": "poi_osm_192",
+      "title": "吨吨煮茶",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1370317,
+      "lng": 120.6615501
+    },
+    {
+      "id": "poi_osm_193",
+      "title": "蝦皮店到店",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1341956,
+      "lng": 120.660312
+    },
+    {
+      "id": "poi_osm_194",
+      "title": "肉窩咖啡",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1373765,
+      "lng": 120.6612886
+    },
+    {
+      "id": "poi_osm_195",
+      "title": "仁將Caffeterry",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1378253,
+      "lng": 120.6602785
+    },
+    {
+      "id": "poi_osm_196",
+      "title": "7街紅茶冰",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1352152,
+      "lng": 120.6590699
+    },
+    {
+      "id": "poi_osm_198",
+      "title": "尋品·旬品",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1375764,
+      "lng": 120.6621028
+    },
+    {
+      "id": "poi_osm_199",
+      "title": "パーラー映 parlor_ei",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1367764,
+      "lng": 120.6637613
+    },
+    {
+      "id": "poi_osm_200",
+      "title": "Litty coffee",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1390287,
+      "lng": 120.6622018
+    },
+    {
+      "id": "poi_osm_201",
+      "title": "大芳商行",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.136867,
+      "lng": 120.6601188
+    },
+    {
+      "id": "poi_osm_202",
+      "title": "Urara閣樓上的鹹派",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1372373,
+      "lng": 120.6592205
+    },
+    {
+      "id": "poi_osm_203",
+      "title": "文一全有便利商店",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1366779,
+      "lng": 120.6585573
+    },
+    {
+      "id": "poi_osm_204",
+      "title": "協盟商行",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1366647,
+      "lng": 120.6583451
+    },
+    {
+      "id": "poi_osm_205",
+      "title": "啡墨",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1375255,
+      "lng": 120.658276
+    },
+    {
+      "id": "poi_osm_206",
+      "title": "HWC 黑沃咖啡",
+      "note": "無障礙狀態：unknown",
+      "imageName": "",
+      "lat": 24.1373435,
+      "lng": 120.6575023
     }
   ],
   "cards": [

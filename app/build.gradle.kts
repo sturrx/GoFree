@@ -26,7 +26,6 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        manifestPlaceholders["MAPS_API_KEY"] = localProps.getProperty("MAPS_API_KEY", "")
     }
 
     buildTypes {
@@ -54,8 +53,10 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation("androidx.lifecycle:lifecycle-runtime-compose")
+    implementation(libs.androidx.room.ktx)
 
-    // Google Maps Compose
+    // osmdroid (OpenStreetMap / ArcGIS tile rendering)
     implementation("org.osmdroid:osmdroid-android:6.1.20")
 
     testImplementation(libs.junit)
