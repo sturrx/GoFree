@@ -23,19 +23,11 @@ fun GoFreeApp() {
     var currentTab by remember { mutableIntStateOf(0) } // 0: 地圖, 1: 圖卡
     var antiMistouchEnabled by remember { mutableStateOf(false) } // false: 直接點選 / true: 長按確認
 
-    // spokenText -> res/raw 的檔案名稱（不含副檔名）
     val audioKeyByText = remember(bundle) {
-        buildMap {
-            bundle.cards.forEach { card ->
-                put(card.spokenText, "card_${card.id}")
-            }
-            bundle.pois.forEach { poi ->
-                put("${poi.title}。${poi.note}", poi.id)
-            }
-        }
+        bundle.cards.associate { card -> card.spokenText to "card_${card.id}" }
     }
 
-    fun speakWithFallback(text: String) {
+    fun speakCardText(text: String) {
         if (ttsHelper.speak(text)) return
 
         val rawName = audioKeyByText[text]
@@ -96,12 +88,12 @@ fun GoFreeApp() {
                 MapNavScreen(
                     routes = bundle.routes,
                     pois = bundle.pois,
-                    onSpeak = { speakWithFallback(it) }
+                    roadSegments = bundle.roadSegments
                 )
             } else {
                 FlashCardsScreen(
                     cards = bundle.cards,
-                    onSpeak = { speakWithFallback(it) },
+                    onSpeak = { speakCardText(it) },
                     antiMistouchEnabled = antiMistouchEnabled,
                     longPressMs = 700L
                 )
