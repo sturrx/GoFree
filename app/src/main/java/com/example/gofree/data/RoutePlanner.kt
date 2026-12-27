@@ -33,12 +33,13 @@ data class PlannedRouteResult(
 private data class GraphEdge(
     val to: Long,
     val meters: Double,
-    val segment: RouteSegment
+    val segment: RouteSegment,
+    val a: LatLngPoint,
+    val b: LatLngPoint
 )
 
 object RoutePlanner {
 
-    // 愛心家園（デフォルト中心・フォールバック起點）
     val DEFAULT_START = LatLngPoint(lat = 24.1323438, lng = 120.6532032)
 
     suspend fun fetchAccessibleWalkingRoute(
@@ -49,13 +50,12 @@ object RoutePlanner {
         roadSegments: List<RouteSegment> = emptyList()
     ): PlannedRouteResult = withContext(Dispatchers.IO) {
         val end = LatLngPoint(destination.lat, destination.lng)
+        val directMeters = max(1.0, distanceMeters(start, end))
 
-        // 1. Overpass API からリアルタイムで周辺階段ノードを取得（失敗時は空リスト）
         val stepPoints = runCatching { fetchNearbyStepPoints(start, end) }.getOrNull()
         val realtimeOk = stepPoints != null
         val steps = stepPoints.orEmpty()
 
-        // 2. JSON の roadSegments で2段階ダイクストラ（完全一致優先 → 最小補完）
         val graphResult = if (roadSegments.isNotEmpty()) {
             planFromRoadSegments(
                 start = start,
@@ -70,34 +70,39 @@ object RoutePlanner {
         }
 
         if (graphResult != null) {
-            val (chosenSegments, usedFallbackSegs) = graphResult
-            val allPts = flattenSegments(chosenSegments, start, end)
-            val nearSteps = countPointsNearSteps(allPts, steps, thresholdMeters = 25.0)
-            val route = RouteData(
-                id = "route_graph_${destination.id}",
-                name = buildRouteLabel(
-                    destTitle = destination.title,
+            val (trimmedSegments, usedFallbackSegs) = graphResult
+            val allPts = flattenSegmentsOnly(trimmedSegments)
+            val graphMeters = estimateMeters(allPts).toDouble()
+
+            // グラフが断片化して極端な大回り（直線の2.5倍超）になる場合は OSRM へ逃がす
+            val isAbsurdDetour = directMeters > 80.0 && graphMeters > directMeters * 2.5
+            if (!isAbsurdDetour) {
+                val nearSteps = countPointsNearSteps(allPts, steps, thresholdMeters = 25.0)
+                val route = RouteData(
+                    id = "route_graph_${destination.id}",
+                    name = buildRouteLabel(
+                        destTitle = destination.title,
+                        avoidStairs = avoidStairs,
+                        gentleSlope = gentleSlope,
+                        isFallback = false,
+                        usedFallbackSegments = usedFallbackSegs
+                    ),
                     avoidStairs = avoidStairs,
                     gentleSlope = gentleSlope,
-                    isFallback = false,
-                    usedFallbackSegments = usedFallbackSegs
-                ),
-                avoidStairs = avoidStairs,
-                gentleSlope = gentleSlope,
-                points = allPts,
-                segments = chosenSegments
-            )
-            return@withContext PlannedRouteResult(
-                route = route,
-                segments = chosenSegments,
-                usedRealtimeObstacles = realtimeOk,
-                avoidedStepsCount = nearSteps,
-                usedFallbackSegments = usedFallbackSegs,
-                isFallbackStraightLine = false
-            )
+                    points = allPts,
+                    segments = trimmedSegments
+                )
+                return@withContext PlannedRouteResult(
+                    route = route,
+                    segments = trimmedSegments,
+                    usedRealtimeObstacles = realtimeOk,
+                    avoidedStepsCount = nearSteps,
+                    usedFallbackSegments = usedFallbackSegs,
+                    isFallbackStraightLine = false
+                )
+            }
         }
 
-        // 3. グラフ未接続／未定義時は OSRM 候補から選択し、階段近接でセグメント分類
         val candidates = runCatching { requestOsrmCandidates(start, end) }
             .getOrDefault(emptyList())
 
@@ -131,14 +136,15 @@ object RoutePlanner {
             val meters = estimateMeters(pts)
             val nearSteps = countPointsNearSteps(pts, steps, thresholdMeters = 25.0)
             var score = meters.toDouble()
-            if (avoidStairs) score += nearSteps * 600.0
-            if (gentleSlope) score += meters * 0.15
+            if (avoidStairs) score += nearSteps * 180.0
+            if (gentleSlope) score += meters * 0.05
             Triple(pts, score, nearSteps)
         }
 
         val best = scored.minByOrNull { it.second }!!
+        val trimmedPts = trimPolylineBetween(best.first, start, end)
         val segmented = buildSegmentsFromPoints(
-            points = best.first,
+            points = trimmedPts,
             steps = steps,
             avoidStairs = avoidStairs,
             gentleSlope = gentleSlope
@@ -156,7 +162,7 @@ object RoutePlanner {
             ),
             avoidStairs = avoidStairs,
             gentleSlope = gentleSlope,
-            points = best.first,
+            points = trimmedPts,
             segments = segmented
         )
 
@@ -184,10 +190,11 @@ object RoutePlanner {
         fun addDirectedEdge(fromPt: LatLngPoint, toPt: LatLngPoint, seg: RouteSegment) {
             val fromKey = quantizeKey(fromPt)
             val toKey = quantizeKey(toPt)
+            if (fromKey == toKey) return
             nodeCoords.putIfAbsent(fromKey, fromPt)
             nodeCoords.putIfAbsent(toKey, toPt)
             val meters = max(1.0, distanceMeters(fromPt, toPt))
-            adj.getOrPut(fromKey) { mutableListOf() }.add(GraphEdge(toKey, meters, seg))
+            adj.getOrPut(fromKey) { mutableListOf() }.add(GraphEdge(toKey, meters, seg, fromPt, toPt))
         }
 
         segments.forEach { seg ->
@@ -210,15 +217,13 @@ object RoutePlanner {
         val startNode = nodeCoords.keys.minByOrNull { distanceMeters(start, nodeCoords[it]!!) } ?: return null
         val endNode = nodeCoords.keys.minByOrNull { distanceMeters(end, nodeCoords[it]!!) } ?: return null
 
-        // 始点・終点がグラフから大きく離れている場合は OSRM へ委譲
-        if (distanceMeters(start, nodeCoords[startNode]!!) > 180.0 ||
-            distanceMeters(end, nodeCoords[endNode]!!) > 180.0
+        if (distanceMeters(start, nodeCoords[startNode]!!) > 220.0 ||
+            distanceMeters(end, nodeCoords[endNode]!!) > 220.0
         ) {
             return null
         }
 
-        // 第1段階：選択条件を満たす道のみで探索
-        val strictPath = dijkstra(
+        val strictEdges = dijkstraEdges(
             start = startNode,
             goal = endNode,
             adj = adj,
@@ -226,32 +231,45 @@ object RoutePlanner {
             avoidStairs = avoidStairs,
             gentleSlope = gentleSlope
         )
-        if (strictPath != null) {
-            return strictPath to false
+        val (chosenEdges, usedFallback) = if (strictEdges != null) {
+            strictEdges to false
+        } else {
+            val relaxed = dijkstraEdges(
+                start = startNode,
+                goal = endNode,
+                adj = adj,
+                allowFallbackEdges = true,
+                avoidStairs = avoidStairs,
+                gentleSlope = gentleSlope
+            ) ?: return null
+            relaxed to relaxed.any { it.segment.kind == SegmentKind.OTHER }
         }
 
-        // 第2段階：到達不能なら他道に高ペナルティを付けて最小補完
-        val relaxedPath = dijkstra(
-            start = startNode,
-            goal = endNode,
-            adj = adj,
-            allowFallbackEdges = true,
-            avoidStairs = avoidStairs,
-            gentleSlope = gentleSlope
-        ) ?: return null
+        if (chosenEdges.isEmpty()) return null
 
-        val hasOther = relaxedPath.any { it.kind == SegmentKind.OTHER }
-        return relaxedPath to hasOther
+        val rawPts = mutableListOf<LatLngPoint>()
+        chosenEdges.forEach { edge ->
+            if (rawPts.isEmpty()) rawPts.add(edge.a)
+            if (rawPts.lastOrNull() != edge.b) rawPts.add(edge.b)
+        }
+        val trimmedPts = trimPolylineBetween(rawPts, start, end)
+
+        val trimmedSegments = rebuildSegmentsWithEdgeKinds(
+            trimmedPoints = trimmedPts,
+            edges = chosenEdges,
+            steps = steps
+        )
+        return trimmedSegments to usedFallback
     }
 
-    private fun dijkstra(
+    private fun dijkstraEdges(
         start: Long,
         goal: Long,
         adj: Map<Long, List<GraphEdge>>,
         allowFallbackEdges: Boolean,
         avoidStairs: Boolean,
         gentleSlope: Boolean
-    ): List<RouteSegment>? {
+    ): List<GraphEdge>? {
         data class State(val node: Long, val cost: Double)
 
         val dist = HashMap<Long, Double>()
@@ -270,19 +288,9 @@ object RoutePlanner {
             val edges = adj[cur.node].orEmpty()
             for (edge in edges) {
                 val seg = edge.segment
-                val isStair = seg.hasStairs
-                val isGentle = seg.isGentleSlope || seg.kind == SegmentKind.GENTLE_SLOPE
-                val isAllowedStrict =
-                    (!avoidStairs || !isStair) &&
-                            (!gentleSlope || isGentle || !isStair)
+                if (!allowFallbackEdges && avoidStairs && seg.hasStairs) continue
 
-                if (!allowFallbackEdges && !isAllowedStrict) continue
-
-                val penalty = edgePenalty(
-                    seg = seg,
-                    avoidStairs = avoidStairs,
-                    gentleSlope = gentleSlope
-                )
+                val penalty = edgePenalty(seg, avoidStairs, gentleSlope)
                 val nextCost = cur.cost + edge.meters * penalty
                 if (nextCost < (dist[edge.to] ?: Double.POSITIVE_INFINITY)) {
                     dist[edge.to] = nextCost
@@ -295,11 +303,11 @@ object RoutePlanner {
 
         if (!prevNode.containsKey(goal) && start != goal) return null
 
-        val result = ArrayDeque<RouteSegment>()
+        val result = ArrayDeque<GraphEdge>()
         var cur = goal
         while (cur != start) {
             val edge = prevEdge[cur] ?: return null
-            result.addFirst(edge.segment)
+            result.addFirst(edge)
             cur = prevNode[cur] ?: return null
         }
         return result.toList()
@@ -311,10 +319,100 @@ object RoutePlanner {
         gentleSlope: Boolean
     ): Double {
         var mult = 1.0
-        if (avoidStairs && seg.hasStairs) mult += 50.0
-        if (gentleSlope && !seg.isGentleSlope && seg.kind != SegmentKind.GENTLE_SLOPE) mult += 4.0
-        if (seg.kind == SegmentKind.OTHER) mult += 2.5
+        if (avoidStairs && seg.hasStairs) mult += 8.0
+        if (gentleSlope && !seg.isGentleSlope && seg.kind != SegmentKind.GENTLE_SLOPE) mult += 0.35
         return mult
+    }
+
+    private fun trimPolylineBetween(
+        points: List<LatLngPoint>,
+        start: LatLngPoint,
+        end: LatLngPoint
+    ): List<LatLngPoint> {
+        if (points.size < 2) return listOf(start, end)
+
+        var startIdx = 0
+        var bestStartDist = Double.POSITIVE_INFINITY
+        points.forEachIndexed { i, p ->
+            val d = distanceMeters(p, start)
+            if (d < bestStartDist) {
+                bestStartDist = d
+                startIdx = i
+            }
+        }
+
+        var endIdx = points.lastIndex
+        var bestEndDist = Double.POSITIVE_INFINITY
+        points.forEachIndexed { i, p ->
+            val d = distanceMeters(p, end)
+            if (d < bestEndDist) {
+                bestEndDist = d
+                endIdx = i
+            }
+        }
+
+        val slice = if (startIdx <= endIdx) {
+            points.subList(startIdx, endIdx + 1)
+        } else {
+            points.subList(endIdx, startIdx + 1).reversed()
+        }
+
+        return buildList {
+            add(start)
+            slice.forEach { p ->
+                if (distanceMeters(last(), p) > 1.5) add(p)
+            }
+            if (distanceMeters(last(), end) > 1.5) add(end)
+        }
+    }
+
+    private fun rebuildSegmentsWithEdgeKinds(
+        trimmedPoints: List<LatLngPoint>,
+        edges: List<GraphEdge>,
+        steps: List<LatLngPoint>
+    ): List<RouteSegment> {
+        if (trimmedPoints.size < 2) return emptyList()
+
+        val result = mutableListOf<RouteSegment>()
+        for (i in 0 until trimmedPoints.lastIndex) {
+            val a = trimmedPoints[i]
+            val b = trimmedPoints[i + 1]
+            val mid = LatLngPoint((a.lat + b.lat) / 2.0, (a.lng + b.lng) / 2.0)
+
+            val matchedEdge = edges.minByOrNull { e ->
+                val eMid = LatLngPoint((e.a.lat + e.b.lat) / 2.0, (e.a.lng + e.b.lng) / 2.0)
+                distanceMeters(mid, eMid)
+            }
+            val kind = matchedEdge?.segment?.kind ?: SegmentKind.STAIR_FREE
+            val hasStairs = matchedEdge?.segment?.hasStairs
+                ?: steps.any { distanceMeters(mid, it) <= 25.0 }
+            val isGentle = kind == SegmentKind.GENTLE_SLOPE
+
+            val seg = RouteSegment(
+                id = "route_seg_$i",
+                kind = kind,
+                points = listOf(a, b),
+                hasStairs = hasStairs,
+                isGentleSlope = isGentle
+            )
+            val last = result.lastOrNull()
+            if (last != null && last.kind == seg.kind) {
+                result[result.lastIndex] = last.copy(points = last.points + b)
+            } else {
+                result.add(seg)
+            }
+        }
+        return result
+    }
+
+    private fun flattenSegmentsOnly(segments: List<RouteSegment>): List<LatLngPoint> {
+        val pts = mutableListOf<LatLngPoint>()
+        segments.forEach { seg ->
+            seg.points.forEach { p ->
+                if (pts.lastOrNull() != p) pts.add(p)
+            }
+        }
+        return pts
     }
 
     private fun buildSegmentsFromPoints(
@@ -353,25 +451,10 @@ object RoutePlanner {
         return rawSegs
     }
 
-    private fun flattenSegments(
-        segments: List<RouteSegment>,
-        start: LatLngPoint,
-        end: LatLngPoint
-    ): List<LatLngPoint> {
-        val pts = mutableListOf<LatLngPoint>()
-        pts.add(start)
-        segments.forEach { seg ->
-            seg.points.forEach { p ->
-                if (pts.lastOrNull() != p) pts.add(p)
-            }
-        }
-        if (pts.lastOrNull() != end) pts.add(end)
-        return pts
-    }
-
+    // 約11m単位で量子化して微小な端点ズレによる断絶を防ぐ
     private fun quantizeKey(pt: LatLngPoint): Long {
-        val latQ = (pt.lat * 100_000.0).roundToLong()
-        val lngQ = (pt.lng * 100_000.0).roundToLong()
+        val latQ = (pt.lat * 10_000.0).roundToLong()
+        val lngQ = (pt.lng * 10_000.0).roundToLong()
         return (latQ shl 32) xor (lngQ and 0xFFFFFFFFL)
     }
 
