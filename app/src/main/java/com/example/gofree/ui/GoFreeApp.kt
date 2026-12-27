@@ -24,14 +24,22 @@ fun GoFreeApp() {
     var antiMistouchEnabled by remember { mutableStateOf(false) } // false: 直接點選 / true: 長按確認
 
     val audioKeyByText = remember(bundle) {
-        bundle.cards.associate { card -> card.spokenText to "card_${card.id}" }
+        buildMap {
+            bundle.cards.forEach { card ->
+                put(card.spokenText, "card_${card.id}")
+                put(card.label, "card_${card.id}")
+            }
+            putIfAbsent("想喝水", "card_c1")
+            putIfAbsent("要上廁所", "card_c2")
+            putIfAbsent("身體不舒服", "card_c3")
+            putIfAbsent("需要幫忙", "card_c4")
+        }
     }
 
     fun speakCardText(text: String) {
-        if (ttsHelper.speak(text)) return
-
         val rawName = audioKeyByText[text]
         if (rawName != null && fallbackPlayer.playRawByName(rawName)) return
+        if (ttsHelper.speak(text)) return
 
         scope.launch {
             snackbarHostState.showSnackbar("語音引擎未安裝，且找不到對應音檔：$text")
@@ -91,9 +99,10 @@ fun GoFreeApp() {
                     roadSegments = bundle.roadSegments
                 )
             } else {
-                FlashCardsScreen(
-                    cards = bundle.cards,
+                SituationCardsScreen(
                     onSpeak = { speakCardText(it) },
+                    onPlayRawByName = { rawName -> fallbackPlayer.playRawByName(rawName) },
+                    audioKeyByText = audioKeyByText,
                     antiMistouchEnabled = antiMistouchEnabled,
                     longPressMs = 700L
                 )

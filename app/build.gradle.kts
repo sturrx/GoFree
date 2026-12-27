@@ -56,6 +56,9 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose")
     implementation(libs.androidx.room.ktx)
 
+    // Coil (情境圖卡の選択画像表示)
+    implementation("io.coil-kt:coil-compose:2.7.0")
+
     // osmdroid (OpenStreetMap / ArcGIS tile rendering)
     implementation("org.osmdroid:osmdroid-android:6.1.20")
 
