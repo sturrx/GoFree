@@ -5,13 +5,21 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ImageDecoder
 import android.graphics.Paint
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
+import android.graphics.Rect
+import android.graphics.RectF
 import android.graphics.drawable.BitmapDrawable
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.os.Looper
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -60,6 +68,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
 import kotlin.math.hypot
+import kotlin.math.min
 
 private enum class PoiCategory(val label: String) {
     PARK("公園"),
@@ -89,6 +98,8 @@ fun MapNavScreen(
     routes: List<RouteData>,
     pois: List<PoiItem>,
     roadSegments: List<RouteSegment> = emptyList(),
+    avatarUri: Uri? = null,
+    guardianCode: String = "",
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -319,8 +330,12 @@ fun MapNavScreen(
         }
     }
 
-    val blueDotDrawable = remember(context) {
-        createBlueLocationDrawable(context)
+    val locationMarkerDrawable = remember(context, avatarUri) {
+        createAvatarLocationDrawable(context, avatarUri)
+    }
+
+    val guardianLocation = remember(context, guardianCode, gpsFix?.point) {
+        GuardianStorage.resolveDemoLocation(context, guardianCode, gpsFix?.point)
     }
 
     fun closeRouteMode() {
@@ -485,7 +500,6 @@ fun MapNavScreen(
             }
         }
 
-        // 「無障礙地點」見出しとチップ周りの上下マージンを詰める
         Text(
             text = "無障礙地點",
             fontSize = 11.sp,
@@ -690,7 +704,7 @@ fun MapNavScreen(
                                     position = GeoPoint(fix.point.lat, fix.point.lng)
                                     title = "GPS 目前位置"
                                     snippet = "精度約 ±${fix.accuracyMeters.toInt()}m"
-                                    icon = blueDotDrawable
+                                    icon = locationMarkerDrawable
                                     setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
                                 }
                             )
@@ -703,6 +717,17 @@ fun MapNavScreen(
                                     title = "起點"
                                     snippet = customStartLabel ?: "自訂起點"
                                     setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
+                                }
+                            )
+                        }
+
+                        guardianLocation?.let { gLoc ->
+                            mapView.overlays.add(
+                                Marker(mapView).apply {
+                                    position = GeoPoint(gLoc.point.lat, gLoc.point.lng)
+                                    title = gLoc.label
+                                    snippet = gLoc.updatedNote
+                                    setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                                 }
                             )
                         }
@@ -774,7 +799,6 @@ fun MapNavScreen(
                     }
                 }
 
-                // 凡例はマップ下部（左寄せ）に常時表示
                 Row(
                     modifier = Modifier
                         .align(Alignment.BottomStart)
@@ -1410,6 +1434,54 @@ private fun requestSingleGpsFix(
             onResult(null)
         }
     }, 6000L)
+}
+
+private fun createAvatarLocationDrawable(context: Context, avatarUri: Uri?): BitmapDrawable {
+    if (avatarUri == null) return createBlueLocationDrawable(context)
+
+    val sourceBitmap = runCatching {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val source = ImageDecoder.createSource(context.contentResolver, avatarUri)
+            ImageDecoder.decodeBitmap(source) { decoder, _, _ ->
+                decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                decoder.isMutableRequired = true
+            }
+        } else {
+            @Suppress("DEPRECATION")
+            context.contentResolver.openInputStream(avatarUri)?.use { stream ->
+                BitmapFactory.decodeStream(stream)
+            }
+        }
+    }.getOrNull() ?: return createBlueLocationDrawable(context)
+
+    val size = 84
+    val borderWidth = 6f
+    val output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(output)
+
+    val srcSize = min(sourceBitmap.width, sourceBitmap.height)
+    val srcLeft = (sourceBitmap.width - srcSize) / 2
+    val srcTop = (sourceBitmap.height - srcSize) / 2
+    val srcRect = Rect(srcLeft, srcTop, srcLeft + srcSize, srcTop + srcSize)
+
+    val innerInset = borderWidth
+    val dstRect = RectF(innerInset, innerInset, size - innerInset, size - innerInset)
+
+    val maskPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    canvas.drawOval(dstRect, maskPaint)
+    maskPaint.xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_IN)
+    canvas.drawBitmap(sourceBitmap, srcRect, dstRect, maskPaint)
+    maskPaint.xfermode = null
+
+    val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.WHITE
+        style = Paint.Style.STROKE
+        strokeWidth = borderWidth
+    }
+    val radius = (size - borderWidth) / 2f
+    canvas.drawCircle(size / 2f, size / 2f, radius, borderPaint)
+
+    return BitmapDrawable(context.resources, output)
 }
 
 private fun createBlueLocationDrawable(context: Context): BitmapDrawable {

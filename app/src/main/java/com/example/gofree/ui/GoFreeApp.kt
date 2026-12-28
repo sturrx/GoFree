@@ -1,5 +1,6 @@
 package com.example.gofree.ui
 
+import android.net.Uri
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -20,8 +21,14 @@ fun GoFreeApp() {
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
-    var currentTab by remember { mutableIntStateOf(0) } // 0: 地圖, 1: 圖卡
+    var currentTab by remember { mutableIntStateOf(0) } // 0: 地圖, 1: 圖卡, 2: 設定與守護
     var antiMistouchEnabled by remember { mutableStateOf(false) } // false: 直接點選 / true: 長按確認
+    var selectedAvatarUri by remember {
+        mutableStateOf<Uri?>(AvatarStorage.loadSavedAvatarUri(context))
+    }
+    var trackedGuardianCode by remember {
+        mutableStateOf(GuardianStorage.loadTrackedCode(context))
+    }
 
     val audioKeyByText = remember(bundle) {
         buildMap {
@@ -55,8 +62,13 @@ fun GoFreeApp() {
 
     Scaffold(
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+        contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
-            Column {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+            ) {
                 TabRow(selectedTabIndex = currentTab) {
                     Tab(
                         selected = currentTab == 0,
@@ -67,6 +79,11 @@ fun GoFreeApp() {
                         selected = currentTab == 1,
                         onClick = { currentTab = 1 },
                         text = { Text("情境圖卡") }
+                    )
+                    Tab(
+                        selected = currentTab == 2,
+                        onClick = { currentTab = 2 },
+                        text = { Text("設定與守護") }
                     )
                 }
                 if (currentTab == 1) {
@@ -91,20 +108,54 @@ fun GoFreeApp() {
             }
         }
     ) { innerPadding ->
-        Box(modifier = Modifier.padding(innerPadding).fillMaxSize()) {
-            if (currentTab == 0) {
-                MapNavScreen(
+        Box(
+            modifier = Modifier
+                .padding(innerPadding)
+                .fillMaxSize()
+        ) {
+            when (currentTab) {
+                0 -> MapNavScreen(
                     routes = bundle.routes,
                     pois = bundle.pois,
-                    roadSegments = bundle.roadSegments
+                    roadSegments = bundle.roadSegments,
+                    avatarUri = selectedAvatarUri,
+                    guardianCode = trackedGuardianCode
                 )
-            } else {
-                SituationCardsScreen(
+                1 -> SituationCardsScreen(
                     onSpeak = { speakCardText(it) },
                     onPlayRawByName = { rawName -> fallbackPlayer.playRawByName(rawName) },
                     audioKeyByText = audioKeyByText,
                     antiMistouchEnabled = antiMistouchEnabled,
                     longPressMs = 700L
+                )
+                else -> SettingsGuardianScreen(
+                    antiMistouchEnabled = antiMistouchEnabled,
+                    onToggleAntiMistouch = { antiMistouchEnabled = it },
+                    selectedAvatarUri = selectedAvatarUri,
+                    onSelectAvatarUri = { uri ->
+                        selectedAvatarUri = if (uri == null) {
+                            AvatarStorage.clearSavedAvatar(context)
+                            null
+                        } else {
+                            AvatarStorage.saveAvatarFromUri(context, uri) ?: uri
+                        }
+                    },
+                    trackedGuardianCode = trackedGuardianCode,
+                    onApplyGuardianCode = { code ->
+                        GuardianStorage.saveTrackedCode(context, code)
+                        trackedGuardianCode = code
+                        val resolved = GuardianStorage.resolveDemoLocation(context, code, null)
+                        if (resolved == null) {
+                            "已套用代碼 $code，但目前分享為關閉狀態"
+                        } else {
+                            "已連線至 $code（模擬定位已更新，可按「前往地圖」查看）"
+                        }
+                    },
+                    onClearGuardianCode = {
+                        GuardianStorage.clearTrackedCode(context)
+                        trackedGuardianCode = ""
+                    },
+                    onOpenMapTab = { currentTab = 0 }
                 )
             }
         }
